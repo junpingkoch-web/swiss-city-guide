@@ -86,11 +86,13 @@
     'analytics_storage': 'denied', 'wait_for_update': 500
   });
   (function(){
+    if (typeof window.__tcfapi === 'function') return;
     var KEY='cookieConsent', saved=localStorage.getItem(KEY);
     function apply(g){ gtag('consent','update',{ad_storage:g?'granted':'denied',ad_user_data:g?'granted':'denied',ad_personalization:g?'granted':'denied',analytics_storage:g?'granted':'denied'}); }
     if (saved==='granted') { apply(true); }
     else if (saved!=='denied') {
       document.addEventListener('DOMContentLoaded', function(){
+        if (typeof window.__tcfapi === 'function') return;
         var b=document.createElement('div');
         b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#242220;color:#F6F4EF;padding:14px 18px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #3E3A35;box-shadow:0 -2px 12px rgba(0,0,0,.25);';
         b.innerHTML='<span style="flex:1;min-width:240px;">本站使用 Cookie 用于统计访问与展示广告 · This site uses cookies for analytics and ads · Diese Website nutzt Cookies für Statistik und Werbung</span><span style="display:flex;gap:8px;flex-shrink:0;"><button id="cc-reject" style="background:transparent;border:1px solid #8B8378;color:#F6F4EF;padding:8px 14px;border-radius:6px;cursor:pointer;">仅必要 · Essential only · Nur essenziell</button><button id="cc-accept" style="background:#C6A154;border:none;color:#171512;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;">接受 · Accept · Akzeptieren</button></span>';
@@ -268,6 +270,18 @@
       </div>
     </section>
 
+    <section class="explain-section" aria-label="Swiss city travel planning methodology">
+      <h2>Swiss Rail, Seasons &amp; Practical Travel Planning</h2>
+      <p><strong>Public transit passes (SBB / Swiss Travel System):</strong> Most intercity trips across Zurich, Geneva, Basel, Bern, Lucerne, and Lugano run on hourly or half-hourly SBB rail cadences. Travelers making frequent long-distance rides often compare the <em>Swiss Half Fare Card</em> (50% off most trains, boats, and mountain railways) with point-to-point <em>Saver Day Passes</em> (cheaper when booked early) or the all-in-one <em>Swiss Travel Pass</em>. Always verify ticket validity and seat reservations directly via <a href="https://www.sbb.ch" target="_blank" rel="noopener">sbb.ch</a> before departure.</p>
+      <p><strong>Shop hours, Sundays &amp; local rhythm:</strong> Unlike many major global capitals, regular retail shops in Switzerland close on Sundays except inside major railway stations (such as Zurich HB, Geneva Cornavin, Bern, Basel SBB, and Lucerne) and airports. Plan museums, lake promenades, and scenic day trips for Sundays, and save downtown shopping for Monday through Saturday.</p>
+      <p><strong>Live weather caveat:</strong> Current conditions displayed in this tool come from the public Open-Meteo API for convenience. Microclimates differ noticeably between lakeside towns (e.g., Lugano's Mediterranean climate south of the Alps) and northern cities (Zurich, Basel). Confirm official forecasts on <a href="https://www.meteoswiss.admin.ch" target="_blank" rel="noopener">MeteoSwiss</a> when planning outdoor excursions.</p>
+      <h2>瑞士城市交通、营业时间与实用行前说明</h2>
+      <p><strong>瑞士铁路票券选择（SBB）：</strong> 苏黎世、日内瓦、巴塞尔、伯尔尼、卢塞恩与卢加诺之间通常每 30–60 分钟即有直达列车。高频跨城出行者可对比<strong>半价卡（Half Fare Card）</strong>、提前预订更划算的<strong>早鸟天票（Saver Day Pass）</strong>以及覆盖列车、游船与部分缆车的<strong>瑞士旅行通票（Swiss Travel Pass）</strong>。购票前请以 <a href="https://www.sbb.ch" target="_blank" rel="noopener">SBB 官网</a>实时规则为准。</p>
+      <p><strong>周日营业时间提示：</strong> 瑞士常规商业街商店在周日普遍休息，但主要火车站（如苏黎世 HB、日内瓦、卢塞恩、伯尔尼、巴塞尔 SBB）及机场内的超市与部分商户照常营业。建议将博物馆、老城步行与湖区风景安排在周日，将市区购物安排在周一至周六。</p>
+      <h2>Städtereise Schweiz: ÖV, Öffnungszeiten &amp; Wetterdaten</h2>
+      <p>Die Verbindungen zwischen Zürich, Genf, Basel, Bern, Luzern und Lugano folgen in der Regel dem SBB-Taktfahrplan. Für die Ticketwahl lohnt sich der Vergleich zwischen Halbtax-Abo, früh gebuchter Spar-Tageskarte und Swiss Travel Pass auf <a href="https://www.sbb.ch" target="_blank" rel="noopener">sbb.ch</a>. Hinweis zu Öffnungszeiten: Reguläre Geschäfte bleiben sonntags geschlossen; Ausnahmen gelten an grossen Bahnhöfen und Flughäfen. Die angezeigten Echtzeit-Wetterwerte stammen von Open-Meteo — für verbindliche Berg- und Regionalprognosen empfiehlt sich <a href="https://www.meteoswiss.admin.ch" target="_blank" rel="noopener">MeteoSchweiz</a>.</p>
+    </section>
+
     <footer class="disclaimer">
       <p data-i18n="disclaimer">天气数据实时抓取自公开接口；景点、美食与交通信息为人工整理，仅供参考，出行前请核实最新营业时间与开放情况。</p>
       <nav class="footer-links">
@@ -276,6 +290,7 @@
         <a href="https://junpingkoch-web.github.io/contact.html" target="_blank" rel="noopener">Contact · 联系</a>
         <a href="https://junpingkoch-web.github.io/privacy.html" target="_blank" rel="noopener">Privacy · 隐私</a>
         <a href="https://junpingkoch-web.github.io/terms.html" target="_blank" rel="noopener">Terms · 条款</a>
+        <a href="https://junpingkoch-web.github.io/impressum.html" target="_blank" rel="noopener">Impressum · 法律声明</a>
       </nav>
     </footer>
   </div>
